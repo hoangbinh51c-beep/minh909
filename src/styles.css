@@ -1,0 +1,194 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Gia Vị Quality design system — nền kem ngà, xanh lá đậm, vàng gold.
+ * All colors MUST use oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+  --color-green-deep: var(--green-deep);
+  --color-green-mid: var(--green-mid);
+  --color-chili: var(--chili);
+  --color-cream: var(--cream);
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", ui-sans-serif, sans-serif;
+  --font-script: "Dancing Script", cursive;
+}
+
+:root {
+  --radius: 0.5rem;
+  --cream: oklch(0.968 0.014 92);
+  --gold: oklch(0.74 0.125 86);
+  --gold-light: oklch(0.885 0.078 92);
+  --gold-deep: oklch(0.6 0.11 80);
+  --green-deep: oklch(0.31 0.062 155);
+  --green-mid: oklch(0.42 0.082 152);
+  --chili: oklch(0.54 0.185 28);
+
+  --background: var(--cream);
+  --foreground: oklch(0.26 0.03 150);
+  --card: oklch(0.99 0.006 92);
+  --card-foreground: oklch(0.26 0.03 150);
+  --popover: oklch(0.99 0.006 92);
+  --popover-foreground: oklch(0.26 0.03 150);
+  --primary: var(--green-deep);
+  --primary-foreground: oklch(0.98 0.01 92);
+  --secondary: oklch(0.93 0.022 92);
+  --secondary-foreground: var(--green-deep);
+  --muted: oklch(0.93 0.018 92);
+  --muted-foreground: oklch(0.5 0.03 140);
+  --accent: var(--gold);
+  --accent-foreground: oklch(0.24 0.04 150);
+  --destructive: var(--chili);
+  --destructive-foreground: oklch(0.98 0.01 92);
+  --border: oklch(0.86 0.035 90);
+  --input: oklch(0.86 0.035 90);
+  --ring: var(--gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+}
+
+@utility text-gold-gradient {
+  background-image: linear-gradient(
+    170deg,
+    oklch(0.92 0.06 95) 0%,
+    oklch(0.82 0.12 90) 30%,
+    oklch(0.65 0.13 78) 62%,
+    oklch(0.88 0.08 95) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gold-rule {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold) 20%,
+    var(--gold-light) 50%,
+    var(--gold) 80%,
+    transparent
+  );
+}
+
+@utility card-gold {
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  box-shadow: 0 10px 30px -18px color-mix(in oklab, var(--green-deep) 55%, transparent);
+}
+
+@utility marquee-track {
+  animation: marquee-x var(--marquee-duration, 60s) linear infinite;
+}
+
+@utility marquee-track-reverse {
+  animation: marquee-x var(--marquee-duration, 70s) linear infinite reverse;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+/* Hoạ tiết nền: vảy trống đồng / kim tuyến vàng mờ */
+@utility pattern-scales {
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 68%, color-mix(in oklab, var(--gold) 55%, transparent) 69%, transparent 71%),
+    radial-gradient(circle at 0% 100%, transparent 68%, color-mix(in oklab, var(--gold) 40%, transparent) 69%, transparent 71%),
+    radial-gradient(circle at 100% 100%, transparent 68%, color-mix(in oklab, var(--gold) 40%, transparent) 69%, transparent 71%);
+  background-size: 56px 34px;
+}
+
+@utility pattern-diamond {
+  background-image:
+    linear-gradient(45deg, color-mix(in oklab, var(--gold) 45%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--gold) 45%, transparent) 75%),
+    linear-gradient(45deg, color-mix(in oklab, var(--gold) 45%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--gold) 45%, transparent) 75%);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+@utility pattern-grid-gold {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--gold) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--gold) 60%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility glow-gold {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--gold) 34%, transparent) 0%,
+    transparent 70%
+  );
+}
+
